@@ -1,0 +1,12 @@
+{
+  "name": "رَتـل",
+  "short_name": "رَتـل",
+  "description": "قرآن وتفسير وقراء وأذان وقبلة وأذكار",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0C1A2B",
+  "theme_color": "#0C1A2B",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
