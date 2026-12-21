@@ -1,11 +1,11 @@
 /* رَتِّل | RATTIL — service worker */
-const VERSION = 'rattil-v2.0.0';
+const VERSION = 'rattil-v2.1.0';
 const SHELL = [
   '/', '/index.html',
   '/assets/css/app.css', '/assets/css/views.css', '/assets/css/components.css',
   '/assets/js/core.js', '/assets/js/quran.js', '/assets/js/player.js', '/assets/js/prayer.js',
-  '/assets/js/adhkar.js', '/assets/js/progress.js', '/assets/js/settings.js', '/assets/js/main.js',
-  '/data/quran.json', '/data/adhkar.json',
+  '/assets/js/adhkar.js', '/assets/js/progress.js', '/assets/js/settings.js', '/assets/js/content.js', '/assets/js/icons.js', '/assets/js/main.js',
+  '/data/quran.json', '/data/adhkar.json', '/data/hadith.json', '/data/duas.json',
   '/icon.svg', '/icon-192.png', '/icon-512.png', '/manifest.webmanifest'
 ];
 const API_HOSTS = ['api.aladhan.com', 'api.alquran.cloud'];

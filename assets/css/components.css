@@ -88,3 +88,6 @@
   .about-hero img{width:92px;height:92px}
 }
 @media(min-width:1280px){ .shell{max-width:1120px} }
+
+.hadith-text{font-family:var(--font-quran);font-size:19px;line-height:2;color:var(--text)}
+.hadith-text.small{font-size:16px;line-height:1.95;color:var(--text-2)}

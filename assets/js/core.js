@@ -196,6 +196,10 @@ const DICT = {
     'settings.saved': 'تم الحفظ', 'settings.data': 'بياناتك', 'settings.offline': 'متاح دون إنترنت',
     'common.cancel': 'إلغاء', 'common.confirm': 'تأكيد', 'common.close': 'إغلاق', 'common.save': 'حفظ',
     'common.offline': 'أنت دون اتصال — بعض المزايا تحتاج الإنترنت', 'common.error': 'حدث خطأ',
+    'nav.hadith': 'الأحاديث', 'nav.duas': 'الأدعية', 'nav.names': 'أسماء الله الحسنى', 'nav.calendar': 'التقويم والمناسبات',
+    'home.dailyAyah': 'آية اليوم', 'home.dailyHadith': 'حديث اليوم', 'home.sections': 'الأقسام',
+    'hadith.title': 'الأحاديث النبوية', 'hadith.all': 'من الأحاديث', 'hadith.source': 'المصدر: صحيح البخاري وصحيح مسلم (نص عربي كامل بأرقام الأحاديث).',
+    'duas.title': 'الأدعية', 'duas.source': 'المصدر: حصن المسلم.',
     'about.text': 'رَتِّل مشروع يهدف إلى جعل القرآن الكريم والأذكار والعبادات اليومية أقرب إلى كل مسلم، من خلال تجربة رقمية بسيطة ومتكاملة.',
     'about.source': 'النص القرآني: مصحف التنزيل بالرسم العثماني (tanzil.net) — دون أي تعديل.',
     'about.audio': 'التلاوات: everyayah.com و mp3quran.net. المواقيت: aladhan.com. التفسير: التفسير الميسر.'
@@ -248,6 +252,10 @@ const DICT = {
     'settings.saved': 'Saved', 'settings.data': 'Your data', 'settings.offline': 'Works offline',
     'common.cancel': 'Cancel', 'common.confirm': 'Confirm', 'common.close': 'Close', 'common.save': 'Save',
     'common.offline': 'You are offline — some features need internet', 'common.error': 'Something went wrong',
+    'nav.hadith': 'Hadith', 'nav.duas': 'Duas', 'nav.names': 'Names of Allah', 'nav.calendar': 'Calendar',
+    'home.dailyAyah': 'Verse of the day', 'home.dailyHadith': 'Hadith of the day', 'home.sections': 'Sections',
+    'hadith.title': 'Prophetic hadith', 'hadith.all': 'From the collections', 'hadith.source': 'Source: Sahih al-Bukhari and Sahih Muslim (full Arabic text with hadith numbers).',
+    'duas.title': 'Duas', 'duas.source': 'Source: Hisn al-Muslim.',
     'about.text': 'RATTIL aims to bring the Quran, adhkar and daily worship closer to every Muslim through a simple, complete digital experience.',
     'about.source': 'Quran text: Tanzil Uthmani (tanzil.net), unmodified.',
     'about.audio': 'Audio: everyayah.com and mp3quran.net. Times: aladhan.com. Tafsir: Muyassar.'

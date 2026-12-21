@@ -6,6 +6,7 @@ import { renderHome, renderQibla, initAdhan, loadTimes, allowLocation } from './
 import { renderAdhkar } from './adhkar.js';
 import { renderProgress, bindProgressRerender } from './progress.js';
 import { renderSettings, renderAbout } from './settings.js';
+import { renderHadith, renderDuas } from './content.js';
 import { ico } from './icons.js';
 
 const TABS = [
@@ -57,6 +58,8 @@ async function render() {
     else if (view === 'progress') { setTab('more'); paint(renderProgress); }
     else if (view === 'settings') { setTab('more'); paint(m => renderSettings(m, { rerender: render, install: doInstall })); }
     else if (view === 'about') { setTab('more'); paint(renderAbout); }
+    else if (view === 'hadith') { setTab('more'); paint(renderHadith); }
+    else if (view === 'duas') { setTab('more'); paint(renderDuas); }
     else { setTab('home'); paint(renderHome); }
   } catch (e) {
     console.error(e);
@@ -103,6 +106,8 @@ function renderMore(main) {
   const wrap = el('section', { class: 'stack' });
   wrap.append(el('div', { class: 'row between' }, el('h1', {}, t('nav.more'))));
   const items = [
+    ['#/hadith', 'star', t('nav.hadith'), t('home.dailyHadith')],
+    ['#/duas', 'book', t('nav.duas'), t('duas.source')],
     ['#/progress', 'chart', t('nav.progress'), t('progress.encourage')],
     ['#/qibla', 'compass', t('nav.qibla'), t('qibla.hint')],
     ['#/settings', 'gear', t('nav.settings'), t('settings.theme') + ' · ' + t('settings.font')],

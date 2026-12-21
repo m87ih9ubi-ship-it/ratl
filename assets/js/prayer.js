@@ -1,6 +1,7 @@
 /* رَتِّل — prayer times, adhan, notifications, qibla */
 import { $, $$, el, frag, t, num, ar, pad2, fmtClock, fmtCountdown, toast, settings, saveSettings, state, saveState, store, bus, todayKey, openSheet, closeSheet, clamp } from './core.js';
 import { surahName } from './quran.js';
+import { dailyAyah, dailyHadith } from './content.js';
 import { ico } from './icons.js';
 
 export const PRAYERS = ['Fajr', 'Sunrise', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'];
@@ -146,10 +147,13 @@ export function renderHome(main) {
   );
   const cont = el('div', { class: 'card continue-card', id: 'continueCard' });
   const wird = el('div', { class: 'card', id: 'wirdCard' });
-  wrap.append(hero, quick, el('div', { class: 'two-col' }, timesCard, el('div', { class: 'stack' }, cont, wird)));
+  const ayahCard = el('div', { class: 'card', id: 'ayahCard' });
+  const hadithCard = el('div', { class: 'card', id: 'hadithCard' });
+  wrap.append(hero, quick, el('div', { class: 'two-col' }, timesCard, el('div', { class: 'stack' }, cont, wird)), ayahCard, hadithCard);
   main.append(wrap);
 
   paintHome();
+  paintDaily();
   loadTimes().then(() => { paintHome(); bus.emit('times'); }).catch(err => {
     $('#npName').textContent = err && err.code === 1 ? t('home.locDenied') : t('home.locDenied');
     $('#npSub').append(el('button', { class: 'btn sm', type: 'button', onclick: () => allowLocation() }, t('home.allow')));
@@ -183,14 +187,37 @@ function paintHome() {
   $('#timesList').replaceChildren(f);
   if (TIMES_META && TIMES_META.hijri) {
     const h = TIMES_META.hijri;
-    $('#hijri').textContent = settings.lang === 'en'
-      ? `${h.day} ${h.month.en} ${h.year} AH`
-      : `${num(h.day)} ${h.month.ar} ${num(h.year)} هـ`;
+    const greg = new Date().toLocaleDateString(settings.lang === 'en' ? 'en-GB' : 'ar-EG-u-nu-latn', { day: 'numeric', month: 'long', year: 'numeric' });
+    const hij = settings.lang === 'en' ? `${h.day} ${h.month.en} ${h.year} AH` : `${num(h.day)} ${h.month.ar} ${num(h.year)} هـ`;
+    $('#hijri').textContent = `${hij} · ${greg}`;
   }
   const loc = state.loc;
   $('#locLine').textContent = loc ? `${t('home.method')} · ${loc.lat.toFixed(2)}, ${loc.lng.toFixed(2)}` : t('home.method');
   paintContinue();
   paintWird();
+}
+
+async function paintDaily() {
+  const ac = $('#ayahCard'), hc = $('#hadithCard');
+  if (ac) {
+    const v = await dailyAyah();
+    if (v) ac.replaceChildren(
+      el('div', { class: 'card-title' }, el('span', { class: 'em' }, ico('book', 18)), t('home.dailyAyah')),
+      el('p', { class: 'hadith-text' }, v.text),
+      el('a', { class: 'pill accent', style: { marginTop: '10px' }, href: `#/quran/${v.s}/${v.a}` }, `${v.name} · ${num(v.a)}`)
+    );
+  }
+  if (hc) {
+    const h = await dailyHadith();
+    if (h) hc.replaceChildren(
+      el('div', { class: 'card-title' }, el('span', { class: 'em' }, ico('star', 18)), t('home.dailyHadith')),
+      el('p', { class: 'hadith-text' }, h.t.length > 320 ? h.t.slice(0, 320) + '…' : h.t),
+      el('div', { class: 'row between', style: { marginTop: '10px' } },
+        el('span', { class: 'pill' }, `${h.book} · ${num(h.n)}`),
+        el('a', { class: 'btn sm ghost', href: '#/hadith' }, t('nav.hadith'))
+      )
+    );
+  }
 }
 
 function paintCountdown(now) {
