@@ -1,1 +1,53 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#0C1A2B"/><circle cx="256" cy="256" r="196" fill="none" stroke="#E3B04B" stroke-width="5"/><circle cx="256" cy="256" r="180" fill="none" stroke="#E3B04B" stroke-width="1.5" opacity=".5"/><path d="M290 121A60 60 0 1 0 290 219A52 52 0 0 1 290 121Z" fill="#E3B04B"/><text x="256" y="372" text-anchor="middle" font-size="150" fill="#EFE8D5" font-family="'Reem Kufi','Amiri','Traditional Arabic','Segoe UI',serif" font-weight="700">رَتـل</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="رَتِّل RATTIL">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#16453A"/>
+      <stop offset=".5" stop-color="#0C241F"/>
+      <stop offset="1" stop-color="#071512"/>
+    </linearGradient>
+    <linearGradient id="gold" x1=".2" y1="0" x2=".8" y2="1">
+      <stop offset="0" stop-color="#F4DFA0"/>
+      <stop offset=".45" stop-color="#D9B65C"/>
+      <stop offset="1" stop-color="#B58B34"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".34" r=".62">
+      <stop offset="0" stop-color="#5FB3A1" stop-opacity=".38"/>
+      <stop offset="1" stop-color="#5FB3A1" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="page" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F7EFD9"/>
+      <stop offset="1" stop-color="#E6D6AE"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="512" height="512" rx="116" fill="url(#bg)"/>
+  <rect width="512" height="512" rx="116" fill="url(#glow)"/>
+
+  <!-- ornament frame -->
+  <g fill="none" stroke="url(#gold)" stroke-linecap="round">
+    <rect x="58" y="58" width="396" height="396" rx="78" stroke-width="2" opacity=".45"/>
+    <path d="M256 74 L282 108 L256 142 L230 108 Z" fill="url(#gold)" stroke="none" opacity=".9"/>
+  </g>
+
+  <!-- mihrab arch -->
+  <path d="M158 392 L158 246 Q158 168 256 118 Q354 168 354 246 L354 392"
+        fill="none" stroke="url(#gold)" stroke-width="10" stroke-linecap="round" opacity=".95"/>
+  <path d="M182 392 L182 250 Q182 186 256 146 Q330 186 330 250 L330 392"
+        fill="none" stroke="url(#gold)" stroke-width="2.5" stroke-linecap="round" opacity=".45"/>
+
+  <!-- open mushaf -->
+  <g>
+    <path d="M196 372 Q226 340 256 360 Q286 340 316 372 L316 306 Q286 286 256 306 Q226 286 196 306 Z"
+          fill="url(#page)" opacity=".96"/>
+    <path d="M256 306 L256 360" stroke="#8A6C2A" stroke-width="3" opacity=".5"/>
+    <g stroke="#8A6C2A" stroke-width="3.2" stroke-linecap="round" opacity=".55">
+      <path d="M212 322 Q232 310 246 318"/>
+      <path d="M212 340 Q232 328 246 336"/>
+      <path d="M266 318 Q280 310 300 322"/>
+      <path d="M266 336 Q280 328 300 340"/>
+    </g>
+  </g>
+
+  <!-- base line -->
+  <path d="M150 400 L362 400" stroke="url(#gold)" stroke-width="8" stroke-linecap="round" opacity=".9"/>
+</svg>
