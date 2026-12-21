@@ -126,8 +126,9 @@ export async function renderRamadan(main) {
   try {
     const loc = state.loc || await getCoords();
     const hy = await currentHijriYear();
+    let hyear = hy;
     let start = await hToG(1, 9, hy);
-    if (new Date(start.iso + 'T00:00:00') < new Date(todayKey() + 'T00:00:00')) start = await hToG(1, 9, hy + 1);
+    if (new Date(start.iso + 'T00:00:00') < new Date(todayKey() + 'T00:00:00')) { hyear = hy + 1; start = await hToG(1, 9, hyear); }
     const months = new Set([start.month]);
     const r = await fetch(`${HOST}/calendar/${start.year}/${start.month}?latitude=${loc.lat}&longitude=${loc.lng}&method=${settings.method}`);
     const j = await r.json();
@@ -149,7 +150,7 @@ export async function renderRamadan(main) {
       );
     });
     card.replaceChildren(
-      el('div', { class: 'card-title' }, el('span', { class: 'em' }, ico('moon', 18)), `رمضان ${num(start.year)}`),
+      el('div', { class: 'card-title' }, el('span', { class: 'em' }, ico('moon', 18)), `رمضان ${num(hyear)} هـ`),
       el('p', { class: 'muted small' }, t('ramadan.note')),
       days.length ? el('p', { class: 'muted small' }, `من ${num(days[0].date.hijri.day)} رمضان (${num(days[0].date.gregorian.day)}/${num(days[0].date.gregorian.month.number)}) إلى ${num(days[days.length-1].date.hijri.day)} رمضان (${num(days[days.length-1].date.gregorian.day)}/${num(days[days.length-1].date.gregorian.month.number)})`) : el('span'),
       el('div', { class: 'ims-scroll' }, el('div', { class: 'ims' }, head, ...rows))
