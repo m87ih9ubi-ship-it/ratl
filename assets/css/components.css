@@ -119,3 +119,7 @@
 .hs:hover{background:var(--surface-3)}
 .hs:active{transform:scale(.97)}
 .hs-ic{color:var(--accent);display:grid;place-items:center}
+
+/* keep wide content (tables, long labels) inside the viewport */
+.views section,.views .card,.views .stack>*,.views .two-col>*{min-width:0}
+.ims-scroll{max-width:100%}
