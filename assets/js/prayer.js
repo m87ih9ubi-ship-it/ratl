@@ -185,7 +185,7 @@ function paintHome() {
     const h = TIMES_META.hijri;
     $('#hijri').textContent = settings.lang === 'en'
       ? `${h.day} ${h.month.en} ${h.year} AH`
-      : `${num(h.day)} ${h.month.ar} ${num(h.year)} هـ`.replace(/\u0640/g, '');
+      : `${num(h.day)} ${h.month.ar} ${num(h.year)} هـ`;
   }
   const loc = state.loc;
   $('#locLine').textContent = loc ? `${t('home.method')} · ${loc.lat.toFixed(2)}, ${loc.lng.toFixed(2)}` : t('home.method');

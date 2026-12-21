@@ -18,12 +18,20 @@ export function loadQuran() {
 
 /* ---------- normalisation for search (display text is never modified) ---------- */
 const HARAKAT = /[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g;
+/* display text is never touched; this is only the search key */
 export function norm(s) {
   return String(s)
+    /* rasm conventions: وٰ is the long-a form of ا (الصلوٰة = الصلاة) */
+    .replace(/\u0648\u0670/g, '\u0627')
     .replace(HARAKAT, '')
     .replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي').replace(/ة/g, 'ه')
+    .replace(/ء/g, '')
     .replace(/\s+/g, ' ')
     .trim();
+}
+/* looser key: long vowels dropped, so ابرٰهيم / إبراهيم and الرحمن / الرحمان meet */
+export function normLoose(s) {
+  return norm(s).replace(/[اوىي]/g, '').replace(/\s+/g, ' ').trim();
 }
 
 export function surahList() { return DATA ? DATA.surahs : []; }
@@ -37,7 +45,10 @@ function buildIndex() {
   if (INDEX) return INDEX;
   INDEX = [];
   for (const s of DATA.surahs) {
-    for (let i = 0; i < s.ayahs.length; i++) INDEX.push({ s: s.n, a: i + 1, n: norm(s.ayahs[i]) });
+    for (let i = 0; i < s.ayahs.length; i++) {
+      const n = norm(s.ayahs[i]);
+      INDEX.push({ s: s.n, a: i + 1, n, l: n.length > 2 ? normLoose(s.ayahs[i]) : n });
+    }
   }
   return INDEX;
 }
@@ -45,11 +56,14 @@ export function searchVerses(q, limit = 60) {
   const nq = norm(q);
   if (!nq || nq.length < 2) return [];
   const idx = buildIndex();
-  const out = [];
+  const exact = [], near = [];
+  const loose = nq.length >= 3 ? normLoose(q) : '';
   for (const item of idx) {
-    if (item.n.includes(nq)) { out.push(item); if (out.length >= limit) break; }
+    if (item.n.includes(nq)) { exact.push(item); if (exact.length >= limit) break; }
+    else if (loose && item.l.includes(loose) && near.length < limit) near.push(item);
   }
-  return out;
+  /* exact spellings win; the looser key is only a fallback (e.g. إبراهيم / ابرٰهيم) */
+  return exact.length ? exact : near;
 }
 export function searchSurahs(q) {
   const k = String(q || '').trim().toLowerCase();
