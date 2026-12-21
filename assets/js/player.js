@@ -13,7 +13,7 @@ export const RECITERS = [
 
 const audio = () => $('#audio');
 export const player = {
-  s: 1, a: 1, mode: 'ayah', playing: false, rate: 1, error: false, triedFallback: false
+  s: 1, a: 1, mode: 'ayah', playing: false, rate: 1, error: false, triedFallback: false, repeat: 1, loopLeft: 1
 };
 export function reciter() { return RECITERS.find(r => r.id === settings.reciter) || RECITERS[0]; }
 const pad3 = n => String(n).padStart(3, '0');
@@ -47,6 +47,7 @@ async function ensureData() { try { await loadQuran(); } catch {} }
 
 export async function playAyah(s, a) {
   await ensureData();
+  if (!(player.s === s && player.a === a)) player.loopLeft = player.repeat;
   player.s = s; player.a = a; player.mode = 'ayah'; player.error = false; player.triedFallback = false;
   const au = audio();
   au.src = ayahUrl(s, a);
@@ -91,6 +92,13 @@ function next(delta) {
 
 function onEnded() {
   if (player.mode === 'surah') { player.playing = false; paintState(); return; }
+  if (player.repeat > 1 && player.loopLeft > 1) {
+    player.loopLeft--;
+    const au = audio(); au.currentTime = 0; au.play().catch(() => {});
+    paintState();
+    return;
+  }
+  player.loopLeft = player.repeat;
   if (!settings.autoNext) { player.playing = false; paintState(); return; }
   const su = surah(player.s);
   if (!su) return;
@@ -181,9 +189,21 @@ export function playerPanel() {
       ...[0.75, 1, 1.25, 1.5].map(r => el('button', {
         class: 'chip' + (player.rate === r ? ' on' : ''), type: 'button', 'data-rate': String(r)
       }, num(r) + '×'))
+    ),
+    el('div', { class: 'row', style: { justifyContent: 'center', gap: '8px' } },
+      el('span', { class: 'muted small' }, t('listen.repeat')),
+      ...[1, 3, 5, 10].map(n => el('button', {
+        class: 'chip' + (player.repeat === n ? ' on' : ''), type: 'button', 'data-repeat': String(n)
+      }, num(n) + '×'))
     )
   );
   panel.addEventListener('click', e => {
+    const rp = e.target.closest('[data-repeat]');
+    if (rp) {
+      player.repeat = +rp.dataset.repeat; player.loopLeft = player.repeat;
+      panel.querySelectorAll('[data-repeat]').forEach(b => b.classList.toggle('on', b === rp));
+      return;
+    }
     const r = e.target.closest('[data-rate]');
     if (!r) return;
     player.rate = parseFloat(r.dataset.rate);

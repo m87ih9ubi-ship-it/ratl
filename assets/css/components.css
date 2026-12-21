@@ -91,3 +91,31 @@
 
 .hadith-text{font-family:var(--font-quran);font-size:19px;line-height:2;color:var(--text)}
 .hadith-text.small{font-size:16px;line-height:1.95;color:var(--text-2)}
+
+/* names of Allah */
+.names-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
+.name-card{display:grid;gap:4px;text-align:start;padding:12px 14px;border-radius:16px;background:var(--surface);border:1px solid var(--border-soft);transition:background .2s,transform .15s}
+.name-card:hover{background:var(--surface-2)}
+.name-card:active{transform:scale(.98)}
+.name-card b{font-family:var(--font-quran);font-size:19px;font-weight:400;color:var(--accent);line-height:1.6}
+.name-card small{color:var(--muted);font-size:11.5px;line-height:1.5}
+.big-date{font-family:var(--font-display);font-size:clamp(20px,5.5vw,26px);color:var(--accent);margin:4px 0}
+.occ-row{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--border-soft);font-size:14px}
+.occ-row:last-of-type{border-bottom:0}
+.occ-name{font-weight:600}
+.occ-date{color:var(--muted);white-space:nowrap}
+.ims-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -6px}
+.ims{display:grid;grid-auto-rows:auto;min-width:520px}
+.ims-row{display:grid;grid-template-columns:52px 62px repeat(7,1fr);gap:2px;padding:7px 6px;font-size:11.5px;border-bottom:1px solid var(--border-soft);font-variant-numeric:tabular-nums}
+.ims-row span{text-align:center;white-space:nowrap}
+.ims-row.ims-head{font-weight:700;color:var(--accent);border-bottom:1px solid var(--border)}
+.deed{display:flex;align-items:center;gap:10px;width:100%;text-align:start;padding:10px 4px;border-bottom:1px solid var(--border-soft);font-size:14px;color:var(--text-2)}
+.deed:last-child{border-bottom:0}
+.deed .box{width:22px;height:22px;border-radius:7px;border:1.5px solid var(--border);display:grid;place-items:center;font-size:13px;flex:none;color:var(--accent-ink)}
+.deed.on{color:var(--text)}
+.deed.on .box{background:var(--accent);border-color:transparent}
+.home-sections{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.hs{display:grid;gap:6px;justify-items:center;padding:12px 6px;border-radius:14px;background:var(--surface-2);font-size:11.5px;font-weight:600;color:var(--text-2);text-align:center;transition:background .2s,transform .15s}
+.hs:hover{background:var(--surface-3)}
+.hs:active{transform:scale(.97)}
+.hs-ic{color:var(--accent);display:grid;place-items:center}

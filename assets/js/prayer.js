@@ -149,7 +149,18 @@ export function renderHome(main) {
   const wird = el('div', { class: 'card', id: 'wirdCard' });
   const ayahCard = el('div', { class: 'card', id: 'ayahCard' });
   const hadithCard = el('div', { class: 'card', id: 'hadithCard' });
-  wrap.append(hero, quick, el('div', { class: 'two-col' }, timesCard, el('div', { class: 'stack' }, cont, wird)), ayahCard, hadithCard);
+  const sections = el('div', { class: 'card' },
+    el('div', { class: 'card-title' }, el('span', { class: 'em' }, ico('menu', 18)), t('home.sections')),
+    el('div', { class: 'home-sections' }, ...[
+      ['#/quran', 'book', t('nav.quran')], ['#/listen', 'headphone', t('nav.listen')],
+      ['#/adhkar', 'beads', t('nav.adhkar')], ['#/qibla', 'compass', t('nav.qibla')],
+      ['#/names', 'star', t('nav.names')], ['#/hadith', 'star', t('nav.hadith')],
+      ['#/duas', 'book', t('nav.duas')], ['#/calendar', 'clock', t('nav.calendar')],
+      ['#/ramadan', 'moon', t('nav.ramadan')], ['#/deeds', 'beads', t('nav.deeds')],
+      ['#/progress', 'chart', t('nav.progress')], ['#/settings', 'gear', t('nav.settings')]
+    ].map(([href, ic, label]) => el('a', { href, class: 'hs' }, el('span', { class: 'hs-ic' }, ico(ic, 20)), el('span', {}, label))))
+  );
+  wrap.append(hero, quick, el('div', { class: 'two-col' }, timesCard, el('div', { class: 'stack' }, cont, wird)), ayahCard, hadithCard, sections);
   main.append(wrap);
 
   paintHome();

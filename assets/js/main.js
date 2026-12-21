@@ -7,6 +7,7 @@ import { renderAdhkar } from './adhkar.js';
 import { renderProgress, bindProgressRerender } from './progress.js';
 import { renderSettings, renderAbout } from './settings.js';
 import { renderHadith, renderDuas } from './content.js';
+import { renderNames, renderCalendar, renderRamadan, renderDeeds } from './extra.js';
 import { ico } from './icons.js';
 
 const TABS = [
@@ -60,6 +61,10 @@ async function render() {
     else if (view === 'about') { setTab('more'); paint(renderAbout); }
     else if (view === 'hadith') { setTab('more'); paint(renderHadith); }
     else if (view === 'duas') { setTab('more'); paint(renderDuas); }
+    else if (view === 'names') { setTab('more'); paint(renderNames); }
+    else if (view === 'calendar') { setTab('more'); paint(renderCalendar); }
+    else if (view === 'ramadan') { setTab('more'); paint(renderRamadan); }
+    else if (view === 'deeds') { setTab('more'); paint(renderDeeds); }
     else { setTab('home'); paint(renderHome); }
   } catch (e) {
     console.error(e);
@@ -106,8 +111,12 @@ function renderMore(main) {
   const wrap = el('section', { class: 'stack' });
   wrap.append(el('div', { class: 'row between' }, el('h1', {}, t('nav.more'))));
   const items = [
+    ['#/names', 'star', t('nav.names'), t('names.source')],
     ['#/hadith', 'star', t('nav.hadith'), t('home.dailyHadith')],
     ['#/duas', 'book', t('nav.duas'), t('duas.source')],
+    ['#/calendar', 'clock', t('nav.calendar'), t('calendar.occasions')],
+    ['#/ramadan', 'moon', t('nav.ramadan'), t('ramadan.note')],
+    ['#/deeds', 'beads', t('nav.deeds'), t('deeds.encourage')],
     ['#/progress', 'chart', t('nav.progress'), t('progress.encourage')],
     ['#/qibla', 'compass', t('nav.qibla'), t('qibla.hint')],
     ['#/settings', 'gear', t('nav.settings'), t('settings.theme') + ' · ' + t('settings.font')],
