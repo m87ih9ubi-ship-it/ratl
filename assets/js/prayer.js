@@ -232,7 +232,7 @@ function paintWird() {
   card.replaceChildren(
     el('div', { class: 'card-title' }, el('span', { class: 'em' }, ico('moon', 18)), t('home.daily')),
     el('div', { class: 'row between' },
-      el('div', {}, el('b', { style: { fontSize: '22px', fontFamily: 'var(--font-display)' } }, `${num(done)} / ${num(target)}`), el('div', { class: 'muted small' }, t('progress.pages'))),
+      el('div', {}, el('b', { dir: 'ltr', style: { display: 'inline-block', fontSize: '22px', fontFamily: 'var(--font-display)' } }, `${num(done)} / ${num(target)}`), el('div', { class: 'muted small' }, t('progress.pages'))),
       el('a', { class: 'btn sm', href: '#/progress' }, t('progress.title'))
     ),
     el('div', { class: 'progress', style: { marginTop: '10px' } }, el('i', { style: { width: pct + '%' } }))

@@ -175,7 +175,19 @@ export function renderReader(main, s, a) {
     s < 114 ? el('a', { class: 'btn sm', href: `#/quran/${s + 1}` }, t('quran.next') + ' ›') : el('span')
   );
 
-  main.append(frag(top, body, nav));
+  const fab = el('div', { class: 'reader-fab' },
+    el('button', {
+      type: 'button', id: 'readMode', title: t('quran.readingMode'), 'aria-label': t('quran.readingMode'), 'aria-pressed': 'false'
+    }, ico('book', 18)),
+    el('button', { type: 'button', id: 'toTop', title: t('quran.jump'), 'aria-label': t('quran.jump') }, ico('refresh', 18))
+  );
+  main.append(frag(top, body, nav, fab));
+  $('#readMode', main).onclick = e => {
+    const on = document.body.classList.toggle('reading-mode');
+    e.currentTarget.setAttribute('aria-pressed', on ? 'true' : 'false');
+    e.currentTarget.replaceChildren(ico(on ? 'close' : 'book', 18));
+  };
+  $('#toTop', main).onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
 
   const applyFont = () => { body.style.setProperty('--qfs', settings.quranFont + 'px'); };
   applyFont();

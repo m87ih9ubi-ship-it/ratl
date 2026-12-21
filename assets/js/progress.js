@@ -41,15 +41,15 @@ export function renderProgress(main) {
   const wirdCard = el('div', { class: 'card' },
     el('div', { class: 'card-title' }, el('span', { class: 'em' }, ico('moon', 18)), t('progress.wird')),
     el('div', { class: 'row between' },
-      el('div', {}, el('b', { style: { fontSize: '28px', fontFamily: 'var(--font-display)', color: 'var(--accent)' } }, `${num(done)} / ${num(target)}`), el('div', { class: 'muted small' }, t('progress.pages'))),
+      el('div', {}, el('b', { dir: 'ltr', style: { display: 'inline-block', fontSize: '28px', fontFamily: 'var(--font-display)', color: 'var(--accent)' } }, `${num(done)} / ${num(target)}`), el('div', { class: 'muted small' }, t('progress.pages'))),
       el('div', { class: 'ring', style: { '--p': pct } }, el('span', {}, num(pct) + '%'))
     ),
     el('div', { class: 'progress', style: { margin: '12px 0' } }, el('i', { style: { width: pct + '%' } })),
     el('div', { class: 'row between' },
       el('div', { class: 'stepper' },
-        el('button', { type: 'button', id: 'minus1', 'aria-label': '-' }, '−'),
-        el('b', {}, t('progress.add')),
-        el('button', { type: 'button', id: 'plus1', 'aria-label': '+' }, '+')
+        el('button', { type: 'button', id: 'minus1', 'aria-label': t('progress.add') + ' -1' }, '−'),
+        el('b', {}, t('progress.pages')),
+        el('button', { type: 'button', id: 'plus1', 'aria-label': t('progress.add') + ' +1' }, '+')
       ),
       el('button', { class: 'btn sm', type: 'button', id: 'autoWird' }, t('progress.auto'))
     )
@@ -72,9 +72,9 @@ export function renderProgress(main) {
   const khatmaCard = el('div', { class: 'card' },
     el('div', { class: 'card-title' }, el('span', { class: 'em' }, ico('book', 18)), t('progress.khatma')),
     el('div', { class: 'khatma' },
-      el('div', { class: 'krow' }, el('span', {}, `${t('quran.page')} ${num(kpage)}`), el('span', {}, `${num(kpct)}%`)),
+      el('div', { class: 'krow' }, el('span', {}, `${t('quran.page')} ${num(kpage)}`), el('span', { dir: 'ltr' }, `${num(kpct)}%`)),
       el('div', { class: 'progress' }, el('i', { style: { width: kpct + '%' } })),
-      el('div', { class: 'krow' }, el('span', { class: 'muted small' }, state.lastRead ? surahName(state.lastRead.s) : t('quran.title')), el('span', { class: 'muted small' }, `${num(TOTAL_PAGES)} ${t('progress.pages')}`))
+      el('div', { class: 'krow' }, el('span', { class: 'muted small' }, state.lastRead ? surahName(state.lastRead.s) : t('quran.title')), el('span', { class: 'muted small', dir: 'ltr' }, `${num(kpage)} / ${num(TOTAL_PAGES)}`))
     ),
     el('div', { class: 'row', style: { marginTop: '12px' } },
       el('button', { class: 'btn sm ghost', type: 'button', id: 'newKhatma' }, t('progress.restart'))
