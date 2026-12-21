@@ -7,7 +7,14 @@ const CAT_META = {
   morning: { em: 'sun', key: 'adhkar.morning' },
   prayer: { em: 'mosque', key: 'adhkar.prayer' },
   sleep: { em: 'moon', key: 'adhkar.sleep' },
-  wake: { em: 'sun', key: 'adhkar.wake' }
+  wake: { em: 'sun', key: 'adhkar.wake' },
+  m69: { em: 'beads', key: 'adhkar.food' },
+  m70: { em: 'beads', key: 'adhkar.afterFood' },
+  m96: { em: 'compass', key: 'adhkar.travel' },
+  m13: { em: 'mosque', key: 'adhkar.mosqueIn' },
+  m14: { em: 'mosque', key: 'adhkar.mosqueOut' },
+  m9: { em: 'beads', key: 'adhkar.wudu' },
+  m77: { em: 'beads', key: 'adhkar.sneeze' }
 };
 const TASBIH = [
   { ar: 'سُبْحَانَ اللَّهِ', n: 33 },
