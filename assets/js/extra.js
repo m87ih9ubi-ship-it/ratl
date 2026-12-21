@@ -138,19 +138,20 @@ export async function renderRamadan(main) {
       days = days.concat(j2.data.filter(d => d.date.hijri.month.number === 9));
     }
     const head = el('div', { class: 'ims-row ims-head' },
-      el('span', {}, 'يوم'), el('span', {}, 'التاريخ'), el('span', {}, 'الإمساك'), el('span', {}, 'الفجر'),
+      el('span', {}, 'يوم'), el('span', {}, 'الإمساك'), el('span', {}, 'الفجر'),
       el('span', {}, 'الشروق'), el('span', {}, 'الظهر'), el('span', {}, 'العصر'), el('span', {}, 'المغرب'), el('span', {}, 'العشاء'));
     const rows = days.map(d => {
       const tm = d.timings;
       const short = v => String(tm[v]).split(' ')[0];
-      return el('div', { class: 'ims-row' },
-        el('span', {}, num(d.date.hijri.day)), el('span', { class: 'muted' }, `${num(d.date.gregorian.day)}/${num(d.date.gregorian.month.number)}`),
+      return el('div', { class: 'ims-row', title: `${num(d.date.gregorian.day)}/${num(d.date.gregorian.month.number)}` },
+        el('span', {}, num(d.date.hijri.day)),
         ...['Imsak', 'Fajr', 'Sunrise', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'].map(k => el('span', {}, short(k)))
       );
     });
     card.replaceChildren(
       el('div', { class: 'card-title' }, el('span', { class: 'em' }, ico('moon', 18)), `رمضان ${num(start.year)}`),
       el('p', { class: 'muted small' }, t('ramadan.note')),
+      days.length ? el('p', { class: 'muted small' }, `من ${num(days[0].date.hijri.day)} رمضان (${num(days[0].date.gregorian.day)}/${num(days[0].date.gregorian.month.number)}) إلى ${num(days[days.length-1].date.hijri.day)} رمضان (${num(days[days.length-1].date.gregorian.day)}/${num(days[days.length-1].date.gregorian.month.number)})`) : el('span'),
       el('div', { class: 'ims-scroll' }, el('div', { class: 'ims' }, head, ...rows))
     );
   } catch (e) {

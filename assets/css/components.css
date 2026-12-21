@@ -105,9 +105,9 @@
 .occ-name{font-weight:600}
 .occ-date{color:var(--muted);white-space:nowrap}
 .ims-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -6px}
-.ims{display:grid;grid-auto-rows:auto;min-width:520px}
-.ims-row{display:grid;grid-template-columns:52px 62px repeat(7,1fr);gap:2px;padding:7px 6px;font-size:11.5px;border-bottom:1px solid var(--border-soft);font-variant-numeric:tabular-nums}
-.ims-row span{text-align:center;white-space:nowrap}
+.ims{display:grid;grid-auto-rows:auto;min-width:326px}
+.ims-row{display:grid;grid-template-columns:30px repeat(7,1fr);gap:1px;padding:7px 2px;font-size:10.5px;border-bottom:1px solid var(--border-soft);font-variant-numeric:tabular-nums;letter-spacing:-.2px}
+.ims-row span{text-align:center;white-space:nowrap;overflow:hidden;text-overflow:clip}
 .ims-row.ims-head{font-weight:700;color:var(--accent);border-bottom:1px solid var(--border)}
 .deed{display:flex;align-items:center;gap:10px;width:100%;text-align:start;padding:10px 4px;border-bottom:1px solid var(--border-soft);font-size:14px;color:var(--text-2)}
 .deed:last-child{border-bottom:0}
