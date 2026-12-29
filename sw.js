@@ -1,5 +1,5 @@
 /* رَتِّل | RATTIL — service worker */
-const VERSION = 'rattil-v2.2.0';
+const VERSION = 'rattil-v2.2.1';
 const SHELL = [
   '/', '/index.html',
   '/assets/css/app.css', '/assets/css/views.css', '/assets/css/components.css',

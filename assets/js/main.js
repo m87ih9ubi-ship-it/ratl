@@ -65,13 +65,48 @@ async function render() {
     else if (view === 'calendar') { setTab('more'); paint(renderCalendar); }
     else if (view === 'ramadan') { setTab('more'); paint(renderRamadan); }
     else if (view === 'deeds') { setTab('more'); paint(renderDeeds); }
-    else { setTab('home'); paint(renderHome); }
+    else { setTab(''); paint(renderNotFound); }
   } catch (e) {
     console.error(e);
     paint(m => m.append(el('div', { class: 'empty' }, el('span', { class: 'em' }, ico('info', 32)), el('p', {}, t('quran.loadError')),
       el('button', { class: 'btn sm', type: 'button', onclick: () => render() }, t('home.retry')))));
   }
   if (!location.hash.includes('/quran/')) window.scrollTo(0, 0);
+}
+
+
+function renderNotFound(main) {
+  setTab('');
+  const links = [
+    ['#/home', 'home', t('nav.home')],
+    ['#/quran', 'book', t('nav.quran')],
+    ['#/listen', 'headphone', t('nav.listen')],
+    ['#/adhkar', 'beads', t('nav.adhkar')],
+    ['#/qibla', 'compass', t('nav.qibla')],
+    ['#/progress', 'chart', t('nav.progress')],
+    ['#/settings', 'gear', t('nav.settings')],
+    ['#/about', 'info', t('nav.about')]
+  ];
+  const wrap = el('section', { class: 'stack nf' });
+  wrap.append(el('div', { class: 'nf-hero' },
+    el('div', { class: 'nf-code', 'aria-hidden': 'true' }, '404'),
+    el('p', { class: 'pill nf-kicker' }, t('nf.kicker')),
+    el('h1', { class: 'nf-title' }, t('nf.title')),
+    el('p', { class: 'muted nf-desc' }, t('nf.desc')),
+    el('div', { class: 'row nf-actions' },
+      el('a', { class: 'btn', href: '#/home' }, t('nf.home')),
+      el('button', {
+        class: 'btn soft', type: 'button',
+        onclick: () => { if (history.length > 1) history.back(); else location.hash = '#/home'; }
+      }, t('nf.back'))
+    )
+  ));
+  const grid = el('div', { class: 'nf-grid' });
+  links.forEach(([href, icon, label]) => grid.append(
+    el('a', { class: 'nf-card', href }, el('span', { class: 'nf-ico' }, ico(icon, 20)), el('span', { class: 'nf-label' }, label))
+  ));
+  wrap.append(el('div', { class: 'nf-links' }, el('h2', { class: 'nf-links-title' }, t('nf.links')), grid));
+  main.append(wrap);
 }
 
 function renderListen(main) {

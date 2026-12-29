@@ -149,6 +149,9 @@ export const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 /* ---------- i18n ---------- */
 const DICT = {
   ar: {
+    'nf.kicker': 'خطأ ٤٠٤', 'nf.title': 'الصفحة دي مش موجودة', 'nf.links': 'طب تحب تروح فين؟',
+    'nf.desc': 'اللينك اللي دخلت عليه مش شغال أو الصفحة اتنقلت لمكان تاني. متقلقش، تقدر توصل للي بتدور عليه من هنا.',
+    'nf.home': 'ارجع للرئيسية', 'nf.back': 'ارجع للصفحة اللي فاتت',
     'app.title': 'رَتِّل | RATTIL — قرآن وأذكار ومواقيت الصلاة',
     'nav.home': 'الرئيسية', 'nav.quran': 'المصحف', 'nav.listen': 'الاستماع', 'nav.adhkar': 'الأذكار', 'nav.more': 'المزيد',
     'nav.progress': 'إنجازاتي', 'nav.settings': 'الإعدادات', 'nav.qibla': 'القبلة', 'nav.about': 'عن رَتِّل',
@@ -224,6 +227,9 @@ const DICT = {
     'about.audio': 'التلاوات: everyayah.com و mp3quran.net. المواقيت: aladhan.com. التفسير: التفسير الميسر.'
   },
   en: {
+    'nf.kicker': 'Error 404', 'nf.title': 'This page does not exist', 'nf.links': 'Where would you like to go?',
+    'nf.desc': 'The link you followed is broken or the page moved somewhere else. No worries, you can get where you were going from here.',
+    'nf.home': 'Back to home', 'nf.back': 'Go back to the previous page',
     'app.title': 'RATTIL — Quran, Adhkar & Prayer Times',
     'nav.home': 'Home', 'nav.quran': 'Quran', 'nav.listen': 'Listen', 'nav.adhkar': 'Adhkar', 'nav.more': 'More',
     'nav.progress': 'Progress', 'nav.settings': 'Settings', 'nav.qibla': 'Qibla', 'nav.about': 'About',
